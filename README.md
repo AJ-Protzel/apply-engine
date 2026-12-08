@@ -1,5 +1,7 @@
 # Apply Engine
 
+[![ci](https://github.com/AJ-Protzel/apply-engine/actions/workflows/ingest.yml/badge.svg?branch=main)](https://github.com/AJ-Protzel/apply-engine/actions/workflows/ingest.yml)
+
 **A job-posting pipeline that pulls from public applicant-tracking APIs, filters
 by explicit rules, logs why each posting was dropped, and stops at the submit
 button.**
@@ -13,7 +15,8 @@ it repeatable and measurable, and leaves the decision to apply with a person.
 
 One production run, 2026-08-30: **10,442 postings pulled, 184 duplicates
 removed, 402 survivors**. The rejection log showed two rules caused 77% of all
-drops, and exposed a config value that never matched.
+drops, and exposed a rule that never fired: the config
+blocked `internship`, but postings arrive typed as `intern`.
 
 ## How it works
 
